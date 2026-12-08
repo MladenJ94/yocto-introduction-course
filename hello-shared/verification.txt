@@ -1,0 +1,22 @@
+# Host verification commands
+
+# 1. Clean the build
+make clean
+
+# 2. Build the project
+make
+
+# 3. Check architecture
+file hello libmessage.so
+
+# 4. Inspect dynamic dependencies (NEEDED entries)
+aarch64-linux-gnu-readelf -d hello | grep NEEDED
+
+# 5. Check where print_message is undefined (in hello)
+aarch64-linux-gnu-readelf -s hello | grep print_message
+
+# 6. Check where print_message is defined (in libmessage.so)
+aarch64-linux-gnu-readelf -s libmessage.so | grep print_message
+
+# 7. Check runtime search path
+aarch64-linux-gnu-readelf -d hello | grep -E 'RPATH|RUNPATH'
